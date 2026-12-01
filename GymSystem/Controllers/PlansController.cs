@@ -1,4 +1,5 @@
 ﻿ using GymSystem.Contexts;
+using GymSystem.Entites;
 using GymSystem.Repositores.Classes;
 using GymSystem.Repositores.Interfaces;
 using Microsoft.AspNetCore.Mvc;
@@ -37,6 +38,37 @@ namespace GymSystem.Controllers
                 //TODO
                 return RedirectToAction(nameof(Index));
             }
+            return View(plan);
+        }
+        [HttpPost]
+        public async  Task<IActionResult> Edit(Plan plan,CancellationToken ct = default)
+        {
+            var planFromDb = await _planRepository.GetByIdAsync(plan.Id, ct);
+
+            if (planFromDb is null || !planFromDb.IsActive)
+            {
+                //TODO
+                return RedirectToAction(nameof(Index));
+            }
+            var flag = await _memberShipRepository.AnyAsync(M => M.PlanId == plan.Id && M.EndDate > DateTime.Now, ct);
+            if (flag)
+            {
+                //TODO
+                return RedirectToAction(nameof(Index));
+            }
+            //Apply Updates
+            planFromDb.Price = plan.Price;
+            planFromDb.Description = plan.Description;
+            planFromDb.DurationDays = plan.DurationDays;
+            planFromDb.UpdateAt = DateTime.Now;
+            //Save Changes
+            var result = await  _planRepository.UpdateAsync(ct);
+            if (result > 0)
+            {
+                //success
+                return RedirectToAction(nameof(Index));
+            }
+            ModelState.AddModelError(string.Empty, "Failed to Edit the plan.");
             return View(plan);
         }
     }
