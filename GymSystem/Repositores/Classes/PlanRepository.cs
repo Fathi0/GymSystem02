@@ -7,10 +7,14 @@ namespace GymSystem.Repositores.Classes
 {
     public class PlanRepository : IPlanRepository
     {
-        private readonly GymDbContext dbContext = new GymDbContext();
+        private readonly GymDbContext _dbContext;
+        public PlanRepository(GymDbContext dbContext)
+        {
+            _dbContext = dbContext;
+        }
         public async Task<IEnumerable<Plan>> GetAllAsync(CancellationToken ct = default)
         {
-           return await dbContext.plans.AsNoTracking().ToListAsync(ct);
+           return await _dbContext.plans.AsNoTracking().ToListAsync(ct);
         }
     }
 }
