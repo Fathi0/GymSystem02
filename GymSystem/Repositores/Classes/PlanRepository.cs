@@ -16,5 +16,10 @@ namespace GymSystem.Repositores.Classes
         {
            return await _dbContext.plans.AsNoTracking().ToListAsync(ct);
         }
+
+        public async Task<Plan> GetByIdAsync(int id, CancellationToken ct = default)
+        {
+           return await _dbContext.plans.FindAsync(id, ct);
+        }
     }
 }
