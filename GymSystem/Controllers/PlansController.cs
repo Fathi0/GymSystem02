@@ -22,8 +22,16 @@ namespace GymSystem.Controllers
         public async Task<IActionResult> Index(CancellationToken ct = default)
         {
             var plans = await _planRepository.GetAllAsync(ct);
-         
-            return View(plans);
+            var planViewModels = plans.Select(p => new PlanViewModel()
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Description = p.Description,
+                DurationDays = p.DurationDays,
+                Price = p.Price,
+                IsActive = p.IsActive
+            });
+            return View(planViewModels);
         }
         [HttpGet]
         public async Task<IActionResult> Edit(int id,CancellationToken ct = default)
