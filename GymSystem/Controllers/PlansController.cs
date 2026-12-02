@@ -50,5 +50,15 @@ namespace GymSystem.Controllers
                 return View(plan);
             }
         }
+        [HttpPost]
+        public async Task<IActionResult> ToggleStatus(int id,CancellationToken ct = default)
+        {
+           var result =await _planService.ToggleActivateAsync(id, ct);
+            if(result)
+                TempData["SuccessMessage"] = "Plan status Changed successfully.";
+            else
+                TempData["ErrorMessage"] = "Failed to change the plan status. It might have active memberships.";
+            return RedirectToAction("Index");
+        }
     }
 }

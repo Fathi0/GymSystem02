@@ -47,6 +47,18 @@ namespace GymSystem.Services.Classes
             return planViewModel;
         }
 
+        public async Task<bool> ToggleActivateAsync(int id, CancellationToken ct = default)
+        {
+            var plan = await _planRepository.GetByIdAsync(id, ct);
+            if (plan is null) return false;
+            var flag = await _memberShipRepository.AnyAsync(M => M.PlanId == id && M.EndDate > DateTime.Now, ct);
+            if (flag) return false;
+            plan.IsActive = !plan.IsActive;
+            plan.UpdateAt = DateTime.Now;
+           return await  _planRepository.UpdateAsync(ct)>0;
+
+        }
+
         public async Task<bool> UpdatePLanAsync(int id, EditPlanViewModel viewModel, CancellationToken ct = default)
         {
             var plan = await _planRepository.GetByIdAsync(id, ct);
