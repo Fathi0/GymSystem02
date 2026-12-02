@@ -39,12 +39,14 @@ namespace GymSystem.Controllers
             var plan = await _planRepository.GetByIdAsync(id, ct);
             if(plan is null || !plan.IsActive) {
                 //TODO
+                TempData["ErrorMessage"] = "Plan not found or inactive.";
                 return RedirectToAction(nameof(Index));
             }
             var flag = await _memberShipRepository.AnyAsync(M => M.PlanId == id && M.EndDate > DateTime.Now, ct);
             if (flag)
             {
                 //TODO
+                TempData["ErrorMessage"] = "Cannot edit plan with active memberships.";
                 return RedirectToAction(nameof(Index));
             }
             var planViewModel = new EditPlanViewModel()
@@ -65,12 +67,16 @@ namespace GymSystem.Controllers
             if (planFromDb is null || !planFromDb.IsActive)
             {
                 //TODO
+                TempData["ErrorMessage"] = "Plan not found or inactive.";
+
                 return RedirectToAction(nameof(Index));
             }
             var flag = await _memberShipRepository.AnyAsync(M => M.PlanId == id && M.EndDate > DateTime.Now, ct);
             if (flag)
             {
                 //TODO
+                TempData["ErrorMessage"] = "Cannot edit plan with active memberships.";
+
                 return RedirectToAction(nameof(Index));
             }
             //Apply Updates
@@ -83,6 +89,7 @@ namespace GymSystem.Controllers
             if (result > 0)
             {
                 //success
+                TempData["SuccessMessage"] = "Plan updated successfully.";
                 return RedirectToAction(nameof(Index));
             }
             ModelState.AddModelError(string.Empty, "Failed to Edit the plan.");
