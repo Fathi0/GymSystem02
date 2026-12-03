@@ -1,4 +1,5 @@
 ﻿using GymSystem.Services.Interfaces;
+using GymSystem.ViewModels.Members;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymSystem.Controllers
@@ -24,6 +25,16 @@ namespace GymSystem.Controllers
                 return RedirectToAction("Index");
             }
             return View(result);
+        }
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View();
+        }
+        [HttpPost]
+        public IActionResult Create(CreateMemberViewModel createMember,CancellationToken ct = default)
+        {
+            return View();
         }
     }
 }
