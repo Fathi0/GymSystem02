@@ -18,7 +18,8 @@ namespace GymSystem
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
             builder.Services.AddScoped<IPlanService, PlanService>();
-
+            builder.Services.AddScoped<IMemeberRepository, MemeberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
 
 
             builder.Services.AddDbContext<GymDbContext>(option =>

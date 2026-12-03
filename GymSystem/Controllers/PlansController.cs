@@ -1,9 +1,9 @@
-﻿ using GymSystem.Contexts;
+﻿using GymSystem.Contexts;
 using GymSystem.Entites;
 using GymSystem.Repositores.Classes;
 using GymSystem.Repositores.Interfaces;
 using GymSystem.Services.Interfaces;
-using GymSystem.ViewModels;
+using GymSystem.ViewModels.Plans;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 

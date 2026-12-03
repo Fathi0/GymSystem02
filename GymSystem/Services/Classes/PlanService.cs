@@ -3,6 +3,7 @@ using GymSystem.Repositores.Classes;
 using GymSystem.Repositores.Interfaces;
 using GymSystem.Services.Interfaces;
 using GymSystem.ViewModels;
+using GymSystem.ViewModels.Plans;
 
 namespace GymSystem.Services.Classes
 {
