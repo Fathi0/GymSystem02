@@ -24,5 +24,23 @@ namespace GymSystem.Services.Classes
             });
             return memberViewModels;
         }
+
+        public async Task<MemberDetailsViewModel?> GetMemberDetailsAsync(int id, CancellationToken ct = default)
+        {
+           var member = await _memeberRepository.GetByIdAsync(id, ct);
+            if (member is null) return null;
+            var memberViewModel = new MemberDetailsViewModel()
+            {
+                Id = member.Id,
+                Name = member.Name,
+                Email = member.Email,
+                Phone = member.Phone,
+                Gender = member.Gender.ToString(),
+                DateOfBirth = member.DateOfBirth.ToString("yyyy-MM-dd"),
+                Address = $"{member.Address.BuildingNumber}-{member.Address.Street}-{member.Address.City}",
+            };
+
+            return memberViewModel;
+        }
     }
 }

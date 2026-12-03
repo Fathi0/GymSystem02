@@ -12,8 +12,17 @@ namespace GymSystem.Controllers
         }
         public async Task<IActionResult> Index(CancellationToken ct = default)
         {
-
            var result = await _memberService.GetAllMembersAsync(ct);
+            return View(result);
+        }
+        public async Task<IActionResult> Details(int id , CancellationToken ct = default)
+        {
+           var result = await _memberService.GetMemberDetailsAsync(id, ct);
+            if(result is null)
+            {
+                TempData["ErrorMessage"] = $"Member with Id {id} not found.";
+                return RedirectToAction("Index");
+            }
             return View(result);
         }
     }
