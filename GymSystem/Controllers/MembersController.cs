@@ -32,9 +32,17 @@ namespace GymSystem.Controllers
             return View();
         }
         [HttpPost]
-        public IActionResult Create(CreateMemberViewModel createMember,CancellationToken ct = default)
+        public async Task<IActionResult> Create(CreateMemberViewModel createMember,CancellationToken ct = default)
         {
-            return View();
+            if(!ModelState.IsValid) return View(createMember);
+          var result = await   _memberService.CreateMemberAsync(createMember, ct);
+            if (!result)
+            {
+                ModelState.AddModelError(string.Empty, "Member with the same email or phone number already exists.");
+                return View(createMember);
+            }
+            TempData["SuccessMessage"] = "Member created successfully.";
+            return RedirectToAction("Index");
         }
     }
 }

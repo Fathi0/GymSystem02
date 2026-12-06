@@ -1,4 +1,5 @@
-﻿using GymSystem.Repositores.Interfaces;
+﻿using GymSystem.Entites;
+using GymSystem.Repositores.Interfaces;
 using GymSystem.Services.Interfaces;
 using GymSystem.ViewModels.Members;
 
@@ -11,6 +12,29 @@ namespace GymSystem.Services.Classes
         {
             _memeberRepository = memeberRepository;
         }
+
+        public async Task<bool> CreateMemberAsync(CreateMemberViewModel createMember, CancellationToken ct = default)
+        {
+            if (await _memeberRepository.AnyAsync(M => M.Email == createMember.Email)) return false;
+            if(await _memeberRepository.AnyAsync(M=>M.Phone==createMember.Phone)) return false;
+            var member = new Member()
+            {
+                Name = createMember.Name,
+                Email = createMember.Email,
+                Phone = createMember.Phone,
+                DateOfBirth = createMember.DateOfBirth,
+                Gender = createMember.Gender,
+                Address = new Address()
+                {
+                    BuildingNumber = createMember.BuildingNumber,
+                    Street = createMember.Street,
+                    City = createMember.City
+                }
+
+            };
+             return await  _memeberRepository.AddAsync(member) > 0;
+        }
+
         public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default)
         {
            var members = await _memeberRepository.GetAllAsyns(ct);
