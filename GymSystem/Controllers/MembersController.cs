@@ -58,9 +58,17 @@ namespace GymSystem.Controllers
             return View(member);
         }
         [HttpPost]
-        public IActionResult Edit(int id,UpdateMemberViewModel updateMember,CancellationToken ct = default)
+        public async Task<IActionResult> Edit([FromRoute]int id,UpdateMemberViewModel updateMember,CancellationToken ct = default)
         {
-            return View();
+            if(!ModelState.IsValid) return View(updateMember);
+           var result = await _memberService.UpdateMemberAsync(id,updateMember, ct);
+            if (!result)
+            {
+                ModelState.AddModelError(string.Empty, "Failed to update member. Please try again.");
+                return View(updateMember);
+            }
+            TempData["SuccessMessage"] = "Member updated successfully.";
+            return RedirectToAction("Details", new { id = id });
         }
     }
 }

@@ -26,7 +26,7 @@ namespace GymSystem.Repositores.Classes
             return await _dbContext.Members.AnyAsync(predicate, ct);
         }
 
-        public async Task<Member?> FirstOrDefult(Expression<Func<Member, bool>> predicate, bool tracking = false, CancellationToken ct = default)
+        public async Task<Member?> FirstOrDefultAsync(Expression<Func<Member, bool>> predicate, bool tracking = false, CancellationToken ct = default)
         {
             return   tracking ? 
                 await _dbContext.Members.FirstOrDefaultAsync(predicate, ct) 
@@ -43,6 +43,12 @@ namespace GymSystem.Repositores.Classes
         {
             return await _dbContext.Members.FindAsync(id, ct);
         }
+
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+            return await SaveAsync(ct);
+        }
+
         private async Task<int> SaveAsync(CancellationToken ct = default)
         {
             try
