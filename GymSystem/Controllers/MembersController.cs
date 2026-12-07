@@ -44,5 +44,23 @@ namespace GymSystem.Controllers
             TempData["SuccessMessage"] = "Member created successfully.";
             return RedirectToAction("Index");
         }
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id,CancellationToken ct = default)
+         
+        {
+            var member = await _memberService.GetMemberToUpdateAsync(id, ct);
+            if(member is null)
+            {
+                TempData["ErrorMessage"] = "Member not found.";
+                return RedirectToAction("Index");
+            }
+
+            return View(member);
+        }
+        [HttpPost]
+        public IActionResult Edit(int id,UpdateMemberViewModel updateMember,CancellationToken ct = default)
+        {
+            return View();
+        }
     }
 }
