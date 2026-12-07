@@ -26,6 +26,12 @@ namespace GymSystem.Repositores.Classes
             return await _dbContext.Members.AnyAsync(predicate, ct);
         }
 
+        public async Task<int> DeleteAsync(Member member, CancellationToken ct = default)
+        {
+            _dbContext.Members.Remove(member);
+            return await SaveAsync(ct);
+        }
+
         public async Task<Member?> FirstOrDefultAsync(Expression<Func<Member, bool>> predicate, bool tracking = false, CancellationToken ct = default)
         {
             return   tracking ? 
