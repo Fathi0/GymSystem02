@@ -1,4 +1,5 @@
 using GymSystem.Contexts;
+using GymSystem.Profiles;
 using GymSystem.Repositores.Classes;
 using GymSystem.Repositores.Interfaces;
 using GymSystem.Services.Classes;
@@ -20,7 +21,10 @@ namespace GymSystem
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemeberRepository, MemeberRepository>();
             builder.Services.AddScoped<IMemberService, MemberService>();
-
+            builder.Services.AddAutoMapper(options =>
+            {
+                options.AddProfile(new MappingProfile());
+            });
 
             builder.Services.AddDbContext<GymDbContext>(option =>
             {
