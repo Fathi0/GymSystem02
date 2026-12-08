@@ -1,4 +1,5 @@
 using GymSystem.Contexts;
+using GymSystem.DataSeeding;
 using GymSystem.Profiles;
 using GymSystem.Repositores.Classes;
 using GymSystem.Repositores.Interfaces;
@@ -10,7 +11,7 @@ namespace GymSystem
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -31,6 +32,7 @@ namespace GymSystem
                 option.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
             var app = builder.Build();
+          await  app.MigrationAndSeedData();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
