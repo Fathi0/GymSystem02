@@ -22,6 +22,7 @@ namespace GymSystem
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemeberRepository, MemeberRepository>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
             builder.Services.AddAutoMapper(options =>
             {
                 options.AddProfile(new MappingProfile());
